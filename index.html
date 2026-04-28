@@ -1,0 +1,598 @@
+<!-- {% load static %} -->
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #0a0a0a;
+      }
+    </style>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#d8e3fb",
+              "surface-container-highest": "#2a3548",
+              "surface-container-lowest": "#040e1f",
+              "on-surface-variant": "#d9c3ad",
+              "surface-variant": "#2a3548",
+              "on-tertiary-container": "#93002b",
+              "inverse-on-surface": "#263143",
+              "surface-dim": "#081425",
+              primary: "#ffc78b",
+              "tertiary-container": "#ff9aa2",
+              "secondary-fixed-dim": "#4bdcc6",
+              "on-secondary-fixed-variant": "#005046",
+              "secondary-fixed": "#6df9e1",
+              "inverse-primary": "#875200",
+              surface: "#081425",
+              "surface-tint": "#ffb867",
+              "error-container": "#93000a",
+              "on-error-container": "#ffdad6",
+              "on-secondary-fixed": "#00201b",
+              "on-error": "#690005",
+              tertiary: "#ffc3c6",
+              "on-primary": "#482900",
+              "surface-bright": "#2f3a4c",
+              "on-primary-fixed": "#2b1700",
+              background: "#081425",
+              error: "#ffb4ab",
+              "on-tertiary": "#67001c",
+              "inverse-surface": "#d8e3fb",
+              "tertiary-fixed-dim": "#ffb2b7",
+              "on-tertiary-fixed": "#40000e",
+              "tertiary-fixed": "#ffdadb",
+              "on-primary-container": "#683e00",
+              "primary-container": "#ffa116",
+              "primary-fixed": "#ffddba",
+              outline: "#a18d7a",
+              "on-tertiary-fixed-variant": "#91002b",
+              "secondary-container": "#00b7a2",
+              "outline-variant": "#544434",
+              "on-secondary": "#003730",
+              "surface-container-high": "#1f2a3c",
+              secondary: "#4bdcc6",
+              "primary-fixed-dim": "#ffb867",
+              "on-secondary-container": "#004139",
+              "on-primary-fixed-variant": "#673d00",
+              "surface-container": "#152031",
+              "on-surface": "#d8e3fb",
+              "surface-container-low": "#111c2d",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              lg: "24px",
+              gutter: "16px",
+              xs: "4px",
+              unit: "4px",
+              sm: "8px",
+              xl: "32px",
+              md: "16px",
+              "container-padding": "24px",
+            },
+            fontFamily: {
+              "headline-md": ["Inter"],
+              "headline-lg": ["Inter"],
+              "code-sm": ["Monospace"],
+              "label-caps": ["Inter"],
+              "body-md": ["Inter"],
+            },
+            fontSize: {
+              "headline-md": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "30px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "code-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0", fontWeight: "400" },
+              ],
+              "label-caps": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0", fontWeight: "400" },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="bg-[#0A0A0A] text-on-background min-h-screen pb-20">
+    <!-- TopAppBar -->
+    <header
+      class="bg-[#0A0A0A] dark:bg-[#0A0A0A] border-b border-[#334155] fixed top-0 w-full z-50 flex justify-between items-center px-4 h-14"
+    >
+      <div class="flex items-center gap-3">
+        <span
+          class="material-symbols-outlined text-[#FFA116]"
+          data-icon="terminal"
+          >terminal</span
+        >
+        <span class="text-xl font-black tracking-tighter text-[#FFA116]"
+          >CodeMaster</span
+        >
+      </div>
+      <nav class="hidden md:flex items-center gap-6">
+        <a
+          class="text-white font-bold font-inter text-sm tracking-tight hover:bg-[#1A1A1A] px-3 py-1 rounded transition-colors"
+          href="#"
+          >Explorer</a
+        >
+        <a
+          class="text-slate-400 font-inter text-sm font-semibold tracking-tight hover:bg-[#1A1A1A] px-3 py-1 rounded transition-colors"
+          href="#"
+          >Problems</a
+        >
+        <a
+          class="text-slate-400 font-inter text-sm font-semibold tracking-tight hover:bg-[#1A1A1A] px-3 py-1 rounded transition-colors"
+          href="#"
+          >Contests</a
+        >
+      </nav>
+      <div class="flex items-center gap-4">
+        <span
+          class="material-symbols-outlined text-[#FFA116] cursor-pointer hover:bg-[#1A1A1A] p-2 rounded transition-all"
+          data-icon="settings"
+          >settings</span
+        >
+      </div>
+    </header>
+    <main class="pt-20 px-4 md:px-8 max-w-7xl mx-auto">
+      <!-- Search and Filter Section -->
+      <div class="flex flex-col gap-6 mb-8">
+        <div
+          class="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between"
+        >
+          <h1 class="text-headline-lg font-headline-lg text-white">
+            Problem Set
+          </h1>
+          <div class="relative w-full md:w-96">
+            <span
+              class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-lg"
+              data-icon="search"
+              >search</span
+            >
+            <input
+              class="w-full bg-[#1A1A1A] border border-[#334155] rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-[#FFA116] focus:border-[#FFA116] outline-none transition-all placeholder:text-slate-600"
+              placeholder="Search problems, topics, or IDs..."
+              type="text"
+            />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <!-- Filter Chips -->
+          <div class="flex bg-[#1A1A1A] p-1 rounded-lg border border-[#334155]">
+            <button
+              class="px-4 py-1.5 text-xs font-semibold rounded bg-[#334155] text-white"
+            >
+              All
+            </button>
+            <button
+              class="px-4 py-1.5 text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+            >
+              Easy
+            </button>
+            <button
+              class="px-4 py-1.5 text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+            >
+              Medium
+            </button>
+            <button
+              class="px-4 py-1.5 text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+            >
+              Hard
+            </button>
+          </div>
+          <div class="relative group">
+            <button
+              class="flex items-center gap-2 bg-[#1A1A1A] border border-[#334155] px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#2A2A2A] transition-colors"
+            >
+              Topic
+              <span
+                class="material-symbols-outlined text-sm"
+                data-icon="expand_more"
+                >expand_more</span
+              >
+            </button>
+          </div>
+          <div class="relative group">
+            <button
+              class="flex items-center gap-2 bg-[#1A1A1A] border border-[#334155] px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-[#2A2A2A] transition-colors"
+            >
+              Status
+              <span
+                class="material-symbols-outlined text-sm"
+                data-icon="expand_more"
+                >expand_more</span
+              >
+            </button>
+          </div>
+          <div
+            class="ml-auto hidden lg:flex items-center gap-4 text-xs font-medium text-slate-500"
+          >
+            <span>Solved: <span class="text-white">142/2850</span></span>
+            <div
+              class="w-32 h-1.5 bg-[#1A1A1A] rounded-full overflow-hidden border border-[#334155]"
+            >
+              <div class="bg-[#FFA116] h-full w-[15%]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Problems Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <!-- Main List -->
+        <div class="lg:col-span-3 space-y-2">
+          <!-- List Header -->
+          <div
+            class="grid grid-cols-12 px-4 py-3 text-[10px] uppercase tracking-widest font-bold text-slate-500 border-b border-[#334155]"
+          >
+            <div class="col-span-1">Status</div>
+            <div class="col-span-7">Title</div>
+            <div class="col-span-2 text-center">Acceptance</div>
+            <div class="col-span-2 text-right">Difficulty</div>
+          </div>
+          <!-- Problem Item 1 -->
+          <div
+            class="grid grid-cols-12 items-center px-4 py-3 bg-[#1A1A1A] border border-transparent hover:border-[#334155] transition-all cursor-pointer group rounded-sm"
+          >
+            <div class="col-span-1">
+              <span
+                class="material-symbols-outlined text-[#4bdcc6] text-xl"
+                data-icon="check_circle"
+                data-weight="fill"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >check_circle</span
+              >
+            </div>
+            <div class="col-span-7">
+              <div class="flex flex-col">
+                <span
+                  class="text-sm font-semibold text-white group-hover:text-[#FFA116] transition-colors"
+                  >1. Two Sum</span
+                >
+                <div class="flex gap-2 mt-1">
+                  <span
+                    class="text-[10px] px-1.5 py-0.5 bg-[#0A0A0A] text-slate-500 rounded border border-[#334155]"
+                    >Array</span
+                  >
+                  <span
+                    class="text-[10px] px-1.5 py-0.5 bg-[#0A0A0A] text-slate-500 rounded border border-[#334155]"
+                    >Hash Table</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-span-2 text-center text-sm font-mono text-slate-400"
+            >
+              49.2%
+            </div>
+            <div class="col-span-2 text-right">
+              <span
+                class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-green-500/10 text-green-500 border border-green-500/20"
+                >Easy</span
+              >
+            </div>
+          </div>
+          <!-- Problem Item 2 -->
+          <div
+            class="grid grid-cols-12 items-center px-4 py-3 bg-[#1A1A1A] border border-transparent hover:border-[#334155] transition-all cursor-pointer group rounded-sm"
+          >
+            <div class="col-span-1">
+              <span
+                class="material-symbols-outlined text-slate-700 text-xl"
+                data-icon="panorama_fish_eye"
+                >panorama_fish_eye</span
+              >
+            </div>
+            <div class="col-span-7">
+              <div class="flex flex-col">
+                <span
+                  class="text-sm font-semibold text-white group-hover:text-[#FFA116] transition-colors"
+                  >2. Add Two Numbers</span
+                >
+                <div class="flex gap-2 mt-1">
+                  <span
+                    class="text-[10px] px-1.5 py-0.5 bg-[#0A0A0A] text-slate-500 rounded border border-[#334155]"
+                    >Linked List</span
+                  >
+                  <span
+                    class="text-[10px] px-1.5 py-0.5 bg-[#0A0A0A] text-slate-500 rounded border border-[#334155]"
+                    >Recursion</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-span-2 text-center text-sm font-mono text-slate-400"
+            >
+              40.5%
+            </div>
+            <div class="col-span-2 text-right">
+              <span
+                class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-yellow-500/10 text-yellow-500 border border-yellow-500/20"
+                >Medium</span
+              >
+            </div>
+          </div>
+          <!-- Problem Item 3 -->
+          <div
+            class="grid grid-cols-12 items-center px-4 py-3 bg-[#1A1A1A] border border-transparent hover:border-[#334155] transition-all cursor-pointer group rounded-sm"
+          >
+            <div class="col-span-1">
+              <span
+                class="material-symbols-outlined text-[#FFA116] text-xl"
+                data-icon="history"
+                >history</span
+              >
+            </div>
+            <div class="col-span-7">
+              <div class="flex flex-col">
+                <span
+                  class="text-sm font-semibold text-white group-hover:text-[#FFA116] transition-colors"
+                  >3. Longest Substring Without Repeating Characters</span
+                >
+                <div class="flex gap-2 mt-1">
+                  <span
+                    class="text-[10px] px-1.5 py-0.5 bg-[#0A0A0A] text-slate-500 rounded border border-[#334155]"
+                    >String</span
+                  >
+                  <span
+                    class="text-[10px] px-1.5 py-0.5 bg-[#0A0A0A] text-slate-500 rounded border border-[#334155]"
+                    >Sliding Window</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-span-2 text-center text-sm font-mono text-slate-400"
+            >
+              33.8%
+            </div>
+            <div class="col-span-2 text-right">
+              <span
+                class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-yellow-500/10 text-yellow-500 border border-yellow-500/20"
+                >Medium</span
+              >
+            </div>
+          </div>
+          <!-- Problem Item 4 -->
+          <div
+            class="grid grid-cols-12 items-center px-4 py-3 bg-[#1A1A1A] border border-transparent hover:border-[#334155] transition-all cursor-pointer group rounded-sm"
+          >
+            <div class="col-span-1">
+              <span
+                class="material-symbols-outlined text-slate-700 text-xl"
+                data-icon="lock"
+                >lock</span
+              >
+            </div>
+            <div class="col-span-7">
+              <div class="flex flex-col">
+                <span
+                  class="text-sm font-semibold text-white group-hover:text-[#FFA116] transition-colors"
+                  >4. Median of Two Sorted Arrays</span
+                >
+                <div class="flex gap-2 mt-1">
+                  <span
+                    class="text-[10px] px-1.5 py-0.5 bg-[#0A0A0A] text-slate-500 rounded border border-[#334155]"
+                    >Binary Search</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-span-2 text-center text-sm font-mono text-slate-400"
+            >
+              35.6%
+            </div>
+            <div class="col-span-2 text-right">
+              <span
+                class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-red-500/10 text-red-500 border border-red-500/20"
+                >Hard</span
+              >
+            </div>
+          </div>
+          <!-- Problem Item 5 -->
+          <div
+            class="grid grid-cols-12 items-center px-4 py-3 bg-[#1A1A1A] border border-transparent hover:border-[#334155] transition-all cursor-pointer group rounded-sm"
+          >
+            <div class="col-span-1">
+              <span
+                class="material-symbols-outlined text-[#4bdcc6] text-xl"
+                data-icon="check_circle"
+                data-weight="fill"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >check_circle</span
+              >
+            </div>
+            <div class="col-span-7">
+              <div class="flex flex-col">
+                <span
+                  class="text-sm font-semibold text-white group-hover:text-[#FFA116] transition-colors"
+                  >7. Reverse Integer</span
+                >
+                <div class="flex gap-2 mt-1">
+                  <span
+                    class="text-[10px] px-1.5 py-0.5 bg-[#0A0A0A] text-slate-500 rounded border border-[#334155]"
+                    >Math</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-span-2 text-center text-sm font-mono text-slate-400"
+            >
+              27.1%
+            </div>
+            <div class="col-span-2 text-right">
+              <span
+                class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-yellow-500/10 text-yellow-500 border border-yellow-500/20"
+                >Medium</span
+              >
+            </div>
+          </div>
+        </div>
+        <!-- Sidebar Info -->
+        <div class="space-y-6 hidden lg:block">
+          <!-- Stats Card -->
+          <div class="bg-[#1A1A1A] rounded-xl p-6 border border-[#334155]">
+            <h3
+              class="text-xs font-bold uppercase tracking-widest text-[#FFA116] mb-4"
+            >
+              Your Progress
+            </h3>
+            <div class="flex justify-between mb-2">
+              <span class="text-sm font-medium text-slate-300"
+                >Total Solved</span
+              >
+              <span class="text-sm font-bold text-white">458</span>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-[10px] mb-1">
+                  <span class="text-green-500 font-bold">EASY</span>
+                  <span class="text-slate-400">250/700</span>
+                </div>
+                <div class="h-1 bg-[#0A0A0A] rounded-full">
+                  <div class="bg-green-500 h-full w-[35%] rounded-full"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] mb-1">
+                  <span class="text-yellow-500 font-bold">MEDIUM</span>
+                  <span class="text-slate-400">180/1500</span>
+                </div>
+                <div class="h-1 bg-[#0A0A0A] rounded-full">
+                  <div class="bg-yellow-500 h-full w-[12%] rounded-full"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] mb-1">
+                  <span class="text-red-500 font-bold">HARD</span>
+                  <span class="text-slate-400">28/650</span>
+                </div>
+                <div class="h-1 bg-[#0A0A0A] rounded-full">
+                  <div class="bg-red-500 h-full w-[4%] rounded-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Daily Challenge -->
+          <div
+            class="bg-gradient-to-br from-[#1A1A1A] to-[#0A0A0A] rounded-xl p-6 border border-[#FFA116]/30 overflow-hidden relative"
+          >
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-[#FFA116]/10 blur-2xl rounded-full"
+            ></div>
+            <h3
+              class="text-xs font-bold uppercase tracking-widest text-[#FFA116] mb-2"
+            >
+              Daily Challenge
+            </h3>
+            <p class="text-sm font-semibold text-white mb-4">
+              42. Trapping Rain Water
+            </p>
+            <button
+              class="w-full bg-[#FFA116] text-[#482900] py-2 rounded-lg text-xs font-black uppercase tracking-widest active:scale-95 transition-all"
+            >
+              Solve Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- BottomNavBar -->
+    <nav
+      class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-[#1A1A1A] border-t border-[#334155] pb-safe"
+    >
+      <button
+        class="flex flex-col items-center justify-center text-slate-500 pt-1 hover:text-white transition-colors active:scale-95 transition-transform"
+      >
+        <span class="material-symbols-outlined" data-icon="explore"
+          >explore</span
+        >
+        <span
+          class="font-inter text-[10px] font-medium uppercase tracking-widest"
+          >Explorer</span
+        >
+      </button>
+      <button
+        class="flex flex-col items-center justify-center text-[#FFA116] border-t-2 border-[#FFA116] pt-1 active:scale-95 transition-transform"
+      >
+        <span class="material-symbols-outlined" data-icon="list_alt"
+          >list_alt</span
+        >
+        <span
+          class="font-inter text-[10px] font-medium uppercase tracking-widest"
+          >Problems</span
+        >
+      </button>
+      <button
+        class="flex flex-col items-center justify-center text-slate-500 pt-1 hover:text-white transition-colors active:scale-95 transition-transform"
+      >
+        <span class="material-symbols-outlined" data-icon="person">person</span>
+        <span
+          class="font-inter text-[10px] font-medium uppercase tracking-widest"
+          >Profile</span
+        >
+      </button>
+    </nav>
+  </body>
+</html>
